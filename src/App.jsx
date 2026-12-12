@@ -540,7 +540,7 @@ const UI_STRINGS = {
     },
     footer: {
       title:
-        "कृषि मित्र AI • स्मार्ट फसल निदान एवं कृषि टेलीमेट्री • BUILD 2036",
+        "कृषिमित्र AI • स्मार्ट फसल निदान एवं कृषि इंटेलिजेंस • Google Build with Gemini • Local Impact",
       disclaimer:
         "एआई सलाह केवल निर्णय समर्थन हेतु है। रासायनिक उपचार से पहले हमेशा स्थानीय कृषि विज्ञान केंद्र (KVK) से पुष्टि करें।",
     },
@@ -740,7 +740,7 @@ const UI_STRINGS = {
     },
     footer: {
       title:
-        "KrishiMitra AI • Smart Crop Diagnostics & Agronomic Telemetry • BUILD 2036",
+        "KrishiMitra AI • Smart Crop Diagnostics & Agricultural Intelligence • Google Build with Gemini • Local Impact",
       disclaimer:
         "AI advisory is decision-support only. Always verify with local agricultural experts (KVK) before applying chemical treatments.",
     },

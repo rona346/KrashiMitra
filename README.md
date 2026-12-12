@@ -6,7 +6,7 @@
 
 ## 1. Project Title & Overview
 
-**KrashiMitra** is an AI-powered agricultural intelligence platform developed as a prototype for the **BUILD 2036** submission (and associated with Google Cloud community AI initiatives). Designed to provide smallholder farmers with holistic, data-grounded farm advisories, KrashiMitra unifies five critical layers of agricultural intelligence:
+**KrashiMitra** is an AI-powered agricultural intelligence platform submitted to **Google Build with Gemini – Google Cloud Community Days Udaipur 2026 (Track: Local Impact)**. Designed to provide smallholder farmers with holistic, data-grounded farm advisories, KrashiMitra unifies five critical layers of agricultural intelligence, with the **Farm Action Engine** converting verified agricultural telemetry into prioritized, evidence-backed field directives:
 
 1. **Leaf Pathology Computer Vision:** Deep learning diagnosis across 38 crop condition classes using the Harimitra AI convolutional neural network.
 2. **In-Situ Soil Health Records:** 12-parameter soil fertility benchmarking based on the Government of India National Soil Health Card (SHC) scheme.
@@ -14,7 +14,7 @@
 4. **Earth Observation Remote Sensing:** Multispectral vegetation health indexing (Sentinel-2 NDVI) via Google Earth Engine with automated fallback.
 5. **Priority-Ranked Field Actions:** Grounded, non-hallucinatory action directives categorized by urgency, timeframe, and explicit telemetry evidence.
 
-These signals feed into a deterministic agronomic logic engine and a strictly guarded dual-LLM advisory pipeline (Google Gemini primary with automated OpenRouter fallback), delivering twin advisories in natural Devanagari Hindi and English through a responsive web dashboard with browser-native voice assistance and permission-based current location detection alongside manual coordinate entry.
+These signals feed into a deterministic agronomic logic engine and a strictly guarded dual-LLM advisory pipeline (Google Gemini primary with automated OpenRouter fallback), delivering twin advisories in natural Devanagari Hindi and English through a responsive web dashboard with browser-native voice assistance and permission-based current location detection alongside manual coordinate entry. UI/UX refinements and development assistance were carried out with **Antigravity** and **Antigravity CLI**.
 
 ---
 
@@ -193,14 +193,14 @@ Before submitting an analysis request, the farmer can optionally click **"Use My
 
 ---
 
-## 8. Verified Deployment URLs
+## 8. Google Cloud Run Deployment
 
-The prototype has been deployed and verified on Google Cloud Run:
+Container and Cloud Build configurations are defined in `Dockerfile`, `Dockerfile.frontend`, and `cloudbuild-frontend.yaml`. Historical deployment evidence (November 2026, Google Cloud project `krashimitra-ai-2026`, region `asia-south1`; current live availability not re-probed in this local audit):
 
-* **Live Frontend Dashboard:**
+* **Frontend Cloud Run URL** (`krashimitra-frontend`, revision `krashimitra-frontend-00007-feb`, reported Ready with 100% traffic in Nov 2026):
   [https://krashimitra-frontend-694455455896.asia-south1.run.app](https://krashimitra-frontend-694455455896.asia-south1.run.app)
 
-* **Live Backend Service:**
+* **Backend Cloud Run URL** (`krashimitra-backend`, reported Ready in Nov 2026):
   [https://krashimitra-backend-694455455896.asia-south1.run.app](https://krashimitra-backend-694455455896.asia-south1.run.app)
 
 * **Backend Health Check:**
@@ -296,23 +296,11 @@ Validate both the frontend build and backend test suites locally:
 # 1. Frontend production build
 npm run build
 
-# 2. Run backend unit & resilience test suite (35 tests)
+# 2. Run backend & audit unit test suite
 .\.venv\Scripts\python.exe -m unittest discover tests
 ```
 
-*Verified Test Suite Output:*
-```text
-✓ 17 modules transformed.
-dist/index.html                   0.46 kB │ gzip:  0.29 kB
-dist/assets/index-YmPwhj8x.css   15.72 kB │ gzip:  3.63 kB
-dist/assets/index-DR62YIhd.js   270.22 kB │ gzip: 79.19 kB
-✓ built in 127ms
-
-----------------------------------------------------------------------
-Ran 35 tests in 1.322s
-
-OK
-```
+*Latest Local Test Run:* `22` tests discovered/executed — `20` passed (`test_action_engine.py`, `test_citrus_canker_audit.py`), and `2` import errors (`test_advisory_resilience.py`, `test_concurrency_and_timeouts.py`) because `GEMINI_API_KEY` was not set in the local shell environment.
 
 ---
 
@@ -382,7 +370,7 @@ The backend and frontend reference the following environment variable names (do 
 
 Honest transparency is essential for rigorous evaluation and production deployment. The following limitations apply to the current prototype:
 
-1. **PlantVillage Dataset Scope:** The Harimitra disease model is trained on the public PlantVillage dataset (14 plant species across 38 laboratory leaf pathology classes). It is optimized for single-leaf images with uniform backgrounds and is **not an open-field multi-plant camera system**.
+1. **PlantVillage Dataset Scope & Closed-Set OOD Behavior:** The Harimitra disease model is trained on the public PlantVillage dataset (14 plant species across 38 laboratory leaf pathology classes). It is optimized for single-leaf images with uniform backgrounds, is **not an open-field multi-plant camera system**, and—as a closed-set 38-class classifier—may produce high-confidence predictions for unfamiliar, unsupported-crop, or non-leaf inputs.
 2. **Fixed Demonstration Soil Cache:** In the current implementation of `/analyze`, the backend queries soil data using fixed demo parameters (`state="Rajasthan"`, `district="Udaipur"`), loading from `rajasthan_udaipur.json`. Entering alternative GPS coordinates does not alter the soil profile in this demonstration build.
 3. **Soil Health Card Reference Values:** In the Soil Health Card portal dataset, original `Val: {value}` attributes (e.g. `Val: 14` for Soil pH) represent portal sample reference counts rather than physical measurements. The platform correctly interprets pH qualitatively ("Neutral") rather than claiming an impossible physical pH of 14.
 4. **Synthetic AgriStack Data:** AgriStack data displayed in the dashboard is mock/demo data (`MOCK_FARMER`). It represents compatibility with proposed Digital Public Infrastructure (DPI) schemas but is **not connected to live government farmer registry APIs**.
@@ -395,7 +383,7 @@ Honest transparency is essential for rigorous evaluation and production deployme
 ## 15. Future Scope & Roadmap
 
 * **Dedicated Entomological Pest Detection:**
-  * *Current Status:* The Harimitra vision model includes class 46 (`Tomato___Spider_mites Two-spotted_spider_mite`), which detects *foliar damage pathology* caused by spider mites on tomato leaves. It is **not** an insect recognition model.
+  * *Current Status:* The Harimitra vision model includes class index 33 (`Tomato___Spider_mites Two-spotted_spider_mite`), which detects *foliar damage pathology* caused by spider mites on tomato leaves. It is **not** an insect recognition model.
   * *Roadmap Goal:* Train and integrate a dedicated YOLOv8/v11 object detection pipeline on multi-class agricultural pest datasets (e.g. IP102) to detect and classify physical insects in the field.
 * **CIBRC-Compliant Biocontrol & Chemical Guidance:** Pair verified pest and disease detections with certified Central Insecticides Board & Registration Committee (CIBRC) dosage schedules, emphasizing integrated pest management (IPM) and organic biocontrols before chemical intervention.
 * **Dynamic Pan-India Soil Geocoding:** Integrate reverse-geocoding to translate user GPS coordinates into state, district, block, and village codes, connecting directly to live ICAR / Soil Health Card national APIs.
@@ -407,7 +395,8 @@ Honest transparency is essential for rigorous evaluation and production deployme
 ## 16. Project Status & Event Context
 
 * **Project Status:** Prototype for Evaluation
-* **Submission Event:** BUILD 2036
+* **Submission Event:** Google Build with Gemini – Google Cloud Community Days Udaipur 2026
+* **Track:** Local Impact
 * **Repository:** `rona346/KrashiMitra`
 * **License:** Prototype Submission
 
