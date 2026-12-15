@@ -246,10 +246,22 @@ The diagnostics telemetry panel in [`src/App.jsx`](src/App.jsx) (styled in [`src
 * **Node.js:** v20+ with npm
 * **Git:** Installed on local machine
 
-### 1. Clone the Repository
+### 1. Clone the Repository (with Git LFS)
 ```bash
+git lfs install
 git clone https://github.com/rona346/KrashiMitra.git
 cd KrashiMitra
+git lfs pull
+```
+
+> **Model Setup for Judges (GitHub Download ZIP / CCD Code ZIP):**
+> `backend/models/harimitra/trained_model.h5` (`94,233,168` bytes) is tracked with Git LFS. A normal GitHub **Download ZIP** (or the `< 10 MB` CCD submission ZIP) may contain only a tiny ~133-byte Git LFS pointer instead of the actual model. If `trained_model.h5` is missing or smaller than 94 MB, download it directly from the existing GitHub Release **`v1.0.0-harimitra`** (`https://github.com/rona346/KrashiMitra/releases/download/v1.0.0-harimitra/trained_model.h5`) and place it at `backend/models/harimitra/trained_model.h5`.
+
+```powershell
+# Windows PowerShell: ensure directory exists, download, and verify exact byte size (94,233,168 bytes)
+New-Item -ItemType Directory -Force -Path "backend\models\harimitra" | Out-Null
+Invoke-WebRequest -Uri "https://github.com/rona346/KrashiMitra/releases/download/v1.0.0-harimitra/trained_model.h5" -OutFile "backend\models\harimitra\trained_model.h5"
+(Get-Item "backend\models\harimitra\trained_model.h5").Length -eq 94233168
 ```
 
 ### 2. Backend Setup
